@@ -9,7 +9,7 @@ if (typeof window !== "undefined") {
 }
 
 const TOTAL_FRAMES = 151; // frame-0000.webp to frame-0150.webp
-const TOTAL_CYCLES = 0.75; // Ultra-slow, progressive rotation (very few frames passed per scroll notch)
+const TOTAL_CYCLES = 0.75; // Slower, elegant rotation across full page scroll
 
 export default function BackgroundCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -17,7 +17,7 @@ export default function BackgroundCanvas() {
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext("2d", { alpha: false });
+    const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
     let isMounted = true;
@@ -32,7 +32,7 @@ export default function BackgroundCanvas() {
       return `/frames/frame-${paddedIndex}.webp`;
     };
 
-    // Render specified frame to canvas
+    // Render specified frame to canvas with smart dezoom / contain scale
     const renderFrame = (index: number) => {
       const img = images[index];
       if (!img || !img.complete || img.naturalWidth === 0) return;
@@ -40,24 +40,24 @@ export default function BackgroundCanvas() {
       const canvasWidth = canvas.width;
       const canvasHeight = canvas.height;
 
-      // Draw image to cover canvas while maintaining aspect ratio
-      const imgRatio = img.naturalWidth / img.naturalHeight;
-      const canvasRatio = canvasWidth / canvasHeight;
+      // Fit the entire car within the canvas with comfortable margins
+      const isMobile = window.innerWidth < 768;
 
-      let drawWidth, drawHeight, drawX, drawY;
+      // Base containment scale
+      const fitScale = Math.min(
+        canvasWidth / img.naturalWidth,
+        canvasHeight / img.naturalHeight
+      );
 
-      if (canvasRatio > imgRatio) {
-        drawWidth = canvasWidth;
-        drawHeight = canvasWidth / imgRatio;
-        drawX = 0;
-        drawY = (canvasHeight - drawHeight) / 2;
-      } else {
-        drawHeight = canvasHeight;
-        drawWidth = canvasHeight * imgRatio;
-        drawX = (canvasWidth - drawWidth) / 2;
-        drawY = 0;
-      }
+      // Zoom factor: fits whole car horizontally on mobile (no clipping), dezoomed & centered on desktop
+      const zoomMultiplier = isMobile ? 1.05 : 0.80;
 
+      const drawWidth = img.naturalWidth * fitScale * zoomMultiplier;
+      const drawHeight = img.naturalHeight * fitScale * zoomMultiplier;
+      const drawX = (canvasWidth - drawWidth) / 2;
+      const drawY = (canvasHeight - drawHeight) / 2;
+
+      ctx.clearRect(0, 0, canvasWidth, canvasHeight);
       ctx.drawImage(img, drawX, drawY, drawWidth, drawHeight);
       currentRenderedFrame = index;
       canvasResized = false;
