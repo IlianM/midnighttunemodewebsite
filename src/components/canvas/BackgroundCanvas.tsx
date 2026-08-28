@@ -9,7 +9,7 @@ if (typeof window !== "undefined") {
 }
 
 const TOTAL_FRAMES = 151; // frame-0000.webp to frame-0150.webp
-const TOTAL_CYCLES = 1.5; // Slower, elegant rotation across full page scroll (fewer frames skipped per wheel notch)
+const TOTAL_CYCLES = 0.75; // Ultra-slow, progressive rotation (very few frames passed per scroll notch)
 
 export default function BackgroundCanvas() {
   const canvasRef = useRef<HTMLCanvasElement>(null);
@@ -99,21 +99,21 @@ export default function BackgroundCanvas() {
     // 3. Smooth LERP interpolation variables
     let targetProgress = 0;
     let currentProgress = 0;
-    const LERP_FACTOR = 0.08; // Smooth inertial dampening between scroll and frame rendering
+    const LERP_FACTOR = 0.05; // Ultra-smooth cushioning between scroll and frame rendering
 
-    // 4. RequestAnimationFrame loop for ultra-fluid, 60fps frame transitions
+    // 4. RequestAnimationFrame loop for ultra-fluid, continuous frame transitions
     const renderLoop = () => {
       if (!isMounted) return;
 
       // Smooth interpolation toward target progress
       const diff = targetProgress - currentProgress;
-      if (Math.abs(diff) > 0.00005) {
+      if (Math.abs(diff) > 0.00003) {
         currentProgress += diff * LERP_FACTOR;
       } else {
         currentProgress = targetProgress;
       }
 
-      // Calculate ping-pong angle
+      // Calculate ping-pong angle with reduced rotation rate
       const wave = (currentProgress * TOTAL_CYCLES) % 2;
       const normalized = wave <= 1 ? wave : 2 - wave;
       const targetFrame = Math.max(
