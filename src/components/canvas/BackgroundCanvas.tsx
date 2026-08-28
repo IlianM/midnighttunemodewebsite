@@ -179,11 +179,20 @@ export default function BackgroundCanvas() {
     let currentProgress = 0;
     const LERP_FACTOR = 0.06;
 
-    // Resize handler with responsive camera positioning
+    let lastWidth = 0;
+
+    // Resize handler with responsive camera positioning (prevents mobile Chrome jumping)
     const handleResize = () => {
       if (!container) return;
       const width = container.clientWidth;
       const height = container.clientHeight;
+
+      // Skip resize logic if width did not change (prevents URL bar show/hide jumping)
+      if (width === lastWidth) {
+        return;
+      }
+      lastWidth = width;
+
       camera.aspect = width / height;
 
       if (width < 768) {
