@@ -73,7 +73,7 @@ export default function Header() {
             className="text-xs font-mono text-zinc-300 hover:text-emerald-400 flex items-center gap-1.5 transition-colors"
           >
             <span className="w-2 h-2 rounded-full bg-emerald-400 animate-pulse" />
-            SMS / WA : 07 70 32 18 99
+            Message Uniquement : 07 70 32 18 99
           </a>
           <Link
             href="#contact"
@@ -138,7 +138,7 @@ export default function Header() {
               rel="noopener noreferrer"
               className="text-sm font-mono text-emerald-400 flex items-center gap-2"
             >
-              <span>●</span> SMS / WA : 07 70 32 18 99
+              <span>●</span> Message Uniquement : 07 70 32 18 99
             </a>
             <Link
               href="#contact"

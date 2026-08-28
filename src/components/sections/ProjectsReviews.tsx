@@ -491,11 +491,11 @@ export default function ProjectsReviews() {
 
   const categories = [
     { id: "all", label: "Toutes les réalisations" },
-    { id: "bmw-1", label: "BMW Série 1 (E87, E82, F20)" },
-    { id: "bmw-3", label: "BMW Série 3 (E90, E92, F30)" },
-    { id: "bmw-5", label: "BMW Série 5 (E60, F10, F11)" },
-    { id: "seat", label: "Seat (Leon 1P/5F, Ibiza 6L/6J)" },
-    { id: "golf", label: "VW Golf (Golf 5, 6, 7)" },
+    { id: "bmw-1", label: "BMW Série 1" },
+    { id: "bmw-3", label: "BMW Série 3" },
+    { id: "bmw-5", label: "BMW Série 5" },
+    { id: "seat", label: "Seat" },
+    { id: "golf", label: "VW Golf" },
   ];
 
   return (

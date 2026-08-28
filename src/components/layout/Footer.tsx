@@ -92,7 +92,7 @@ export default function Footer() {
             </h3>
             <div className="space-y-2 text-xs font-mono">
               <p>
-                <span className="text-zinc-400">SMS / WhatsApp :</span>
+                <span className="text-zinc-400">Message Uniquement :</span>
                 <br />
                 <a
                   href="https://wa.me/33770321899"

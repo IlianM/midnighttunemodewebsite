@@ -93,3 +93,22 @@ body {
   background-image: radial-gradient(rgba(255, 255, 255, 0.06) 1px, transparent 0);
   background-size: 32px 32px;
 }
+
+/* Starfield brands subtle twinkling animation */
+@keyframes brandTwinkle {
+  0%, 100% {
+    opacity: 0.03;
+    transform: scale(0.95);
+    filter: blur(0.6px);
+  }
+  50% {
+    opacity: 0.38;
+    transform: scale(1.05);
+    filter: blur(0px) drop-shadow(0 0 8px rgba(59, 130, 246, 0.45));
+  }
+}
+
+.brand-star {
+  animation: brandTwinkle var(--duration, 4s) ease-in-out infinite var(--delay, 0s);
+}
+

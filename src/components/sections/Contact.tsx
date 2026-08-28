@@ -88,7 +88,7 @@ export default function Contact() {
               </span>
 
               <h3 className="text-xl font-bold text-white mb-2 tracking-tight">
-                WhatsApp & SMS Uniquement
+                Message Uniquement
               </h3>
 
               <div className="font-mono text-2xl font-black text-white tracking-wider my-3 text-emerald-400">
