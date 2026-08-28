@@ -336,9 +336,13 @@ const projectCases: ProjectCase[] = [
 
 export default function ProjectsReviews() {
   const sectionRef = useRef<HTMLElement>(null);
+  const scrollContainerRef = useRef<HTMLDivElement>(null);
   const [activeCategory, setActiveCategory] = useState<string>("all");
   const [currentIndex, setCurrentIndex] = useState(0);
   const [cardsPerPage, setCardsPerPage] = useState(3);
+  const [isMobile, setIsMobile] = useState(false);
+  const [isAutoPlaying, setIsAutoPlaying] = useState(true);
+  const autoPlayTimerRef = useRef<NodeJS.Timeout | null>(null);
 
   // Filter items based on active category
   const filteredCases =
@@ -346,15 +350,28 @@ export default function ProjectsReviews() {
       ? projectCases
       : projectCases.filter((item) => item.category === activeCategory);
 
+  // Stop auto-play immediately on any user action
+  const stopAutoPlay = useCallback(() => {
+    setIsAutoPlaying(false);
+    if (autoPlayTimerRef.current) {
+      clearInterval(autoPlayTimerRef.current);
+      autoPlayTimerRef.current = null;
+    }
+  }, []);
+
   // Responsive cards per page adjustment
   useEffect(() => {
     const updateCardsPerPage = () => {
-      if (window.innerWidth < 640) {
+      const width = window.innerWidth;
+      if (width < 768) {
         setCardsPerPage(1);
-      } else if (window.innerWidth < 1024) {
+        setIsMobile(true);
+      } else if (width < 1024) {
         setCardsPerPage(2);
+        setIsMobile(false);
       } else {
         setCardsPerPage(3);
+        setIsMobile(false);
       }
     };
 
@@ -368,15 +385,67 @@ export default function ProjectsReviews() {
   // Reset index if category change shrinks list
   useEffect(() => {
     setCurrentIndex(0);
+    if (scrollContainerRef.current) {
+      scrollContainerRef.current.scrollTo({ left: 0, behavior: "smooth" });
+    }
   }, [activeCategory]);
 
   const handlePrev = useCallback(() => {
+    stopAutoPlay();
     setCurrentIndex((prev) => Math.max(0, prev - 1));
-  }, []);
+  }, [stopAutoPlay]);
 
   const handleNext = useCallback(() => {
+    stopAutoPlay();
     setCurrentIndex((prev) => Math.min(maxIndex, prev + 1));
-  }, [maxIndex]);
+  }, [maxIndex, stopAutoPlay]);
+
+  // Auto-play effect: advances smoothly every 3.5 seconds until user clicks a button
+  useEffect(() => {
+    if (!isAutoPlaying || filteredCases.length <= cardsPerPage) return;
+
+    autoPlayTimerRef.current = setInterval(() => {
+      setCurrentIndex((prev) => {
+        const next = prev + 1;
+        return next > maxIndex ? 0 : next;
+      });
+    }, 3500);
+
+    return () => {
+      if (autoPlayTimerRef.current) {
+        clearInterval(autoPlayTimerRef.current);
+        autoPlayTimerRef.current = null;
+      }
+    };
+  }, [isAutoPlaying, maxIndex, filteredCases.length, cardsPerPage]);
+
+  // Sync scroll on mobile when auto-play advances
+  useEffect(() => {
+    if (isMobile && scrollContainerRef.current && isAutoPlaying) {
+      const container = scrollContainerRef.current;
+      const card = container.querySelector(".project-card") as HTMLElement | null;
+      if (card) {
+        const cardWidth = card.offsetWidth + 16; // width + gap
+        container.scrollTo({
+          left: currentIndex * cardWidth,
+          behavior: "smooth",
+        });
+      }
+    }
+  }, [currentIndex, isMobile, isAutoPlaying]);
+
+  // Handle native scroll on mobile to keep active index in sync
+  const handleMobileScroll = (e: React.UIEvent<HTMLDivElement>) => {
+    const container = e.currentTarget;
+    const card = container.querySelector(".project-card") as HTMLElement | null;
+    if (card) {
+      const cardWidth = card.offsetWidth + 16;
+      const newIndex = Math.round(container.scrollLeft / cardWidth);
+      if (newIndex >= 0 && newIndex < filteredCases.length && newIndex !== currentIndex) {
+        setCurrentIndex(newIndex);
+      }
+    }
+  };
 
   useGSAP(
     () => {
@@ -461,7 +530,10 @@ export default function ProjectsReviews() {
             <button
               key={cat.id}
               type="button"
-              onClick={() => setActiveCategory(cat.id)}
+              onClick={() => {
+                stopAutoPlay();
+                setActiveCategory(cat.id);
+              }}
               className={`px-3.5 py-1.5 rounded-lg text-xs font-mono transition-all ${
                 activeCategory === cat.id
                   ? "bg-[#191970] text-white border border-[#3b82f6]/50 shadow-md shadow-[#191970]/40"
@@ -475,12 +547,18 @@ export default function ProjectsReviews() {
 
         {/* Carousel Container */}
         <div className="projects-carousel-wrap relative">
-          {/* Carousel Track Overflow */}
-          <div className="overflow-hidden pb-4">
+          {/* Carousel Track: Scrollable on mobile, transformed on desktop */}
+          <div
+            ref={scrollContainerRef}
+            onScroll={handleMobileScroll}
+            className="overflow-x-auto md:overflow-hidden snap-x snap-mandatory md:snap-none pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x"
+          >
             <div
-              className="flex transition-transform duration-500 ease-out gap-6"
+              className="flex gap-4 md:gap-6 transition-transform duration-500 ease-out"
               style={{
-                transform: `translateX(-${currentIndex * (100 / cardsPerPage + (cardsPerPage > 1 ? 1.5 : 0))}%)`,
+                transform: isMobile
+                  ? "none"
+                  : `translateX(-${currentIndex * (100 / cardsPerPage + (cardsPerPage > 1 ? 1.5 : 0))}%)`,
               }}
             >
               {filteredCases.map((item) => {
@@ -490,7 +568,7 @@ export default function ProjectsReviews() {
                 return (
                   <div
                     key={item.id}
-                    className="flex-shrink-0 w-full sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-panel rounded-xl p-6 flex flex-col justify-between hover:border-white/20 transition-all duration-300 group"
+                    className="project-card snap-start flex-shrink-0 w-[84vw] max-w-[340px] sm:max-w-none sm:w-[calc(50%-12px)] lg:w-[calc(33.333%-16px)] glass-panel rounded-xl p-6 flex flex-col justify-between hover:border-white/20 transition-all duration-300 group"
                   >
                     <div>
                       {/* Vehicle Header & Intervention Badge */}
@@ -587,16 +665,23 @@ export default function ProjectsReviews() {
           {/* Navigation Controls Bar */}
           <div className="mt-6 flex items-center justify-between">
             {/* Slide Index Counter */}
-            <div className="text-xs font-mono text-zinc-400">
-              Modèle <span className="text-white font-bold">{currentIndex + 1}</span> à{" "}
-              <span className="text-white font-bold">
-                {Math.min(currentIndex + cardsPerPage, filteredCases.length)}
+            <div className="text-xs font-mono text-zinc-400 flex items-center gap-2">
+              <span className="hidden md:inline">Modèle </span>
+              <span className="text-white font-bold">{currentIndex + 1}</span>
+              <span className="hidden md:inline">
+                {" "}à{" "}
+                <span className="text-white font-bold">
+                  {Math.min(currentIndex + cardsPerPage, filteredCases.length)}
+                </span>
               </span>{" "}
               sur <span className="text-white font-bold">{filteredCases.length}</span>
+              <span className="md:hidden text-zinc-400 text-[11px] bg-white/5 px-2 py-0.5 rounded border border-white/10">
+                ↔ Glisser sur le côté
+              </span>
             </div>
 
-            {/* Prev / Next Arrows */}
-            <div className="flex items-center gap-3">
+            {/* Prev / Next Arrows - Hidden on mobile, visible on desktop */}
+            <div className="hidden md:flex items-center gap-3">
               <button
                 type="button"
                 onClick={handlePrev}

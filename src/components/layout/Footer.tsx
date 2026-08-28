@@ -157,10 +157,6 @@ export default function Footer() {
         {/* Bottom bar */}
         <div className="pt-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-zinc-400">
           <p>© {currentYear} MidnightTuneMod. Tous droits réservés. Atelier d&apos;ingénierie et optimisation moteur.</p>
-          <div className="flex items-center gap-6 font-mono text-[11px]">
-            <span>Garantie Logicielle 5 Ans</span>
-            <span>Remise d&apos;Origine Gratuite</span>
-          </div>
         </div>
       </div>
     </footer>

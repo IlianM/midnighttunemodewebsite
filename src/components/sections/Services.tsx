@@ -1,6 +1,6 @@
 "use client";
 
-import { useRef } from "react";
+import { useState, useRef } from "react";
 import Link from "next/link";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
@@ -12,6 +12,14 @@ if (typeof window !== "undefined") {
 
 export default function Services() {
   const sectionRef = useRef<HTMLElement>(null);
+  const [expandedServices, setExpandedServices] = useState<Record<string, boolean>>({});
+
+  const toggleService = (id: string) => {
+    setExpandedServices((prev) => ({
+      ...prev,
+      [id]: !prev[id],
+    }));
+  };
 
   useGSAP(
     () => {
@@ -151,80 +159,104 @@ export default function Services() {
         </div>
 
         {/* Services Cards Grid */}
-        <div className="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
-          {services.map((service) => (
-            <div
-              key={service.id}
-              className={`service-card glass-panel rounded-xl p-8 flex flex-col justify-between relative transition-all duration-300 ${
-                service.popular
-                  ? "border-[#3b82f6]/40 bg-[#0c0e18]/90 shadow-xl shadow-[#191970]/30 ring-1 ring-[#3b82f6]/30"
-                  : "border-white/10 hover:border-white/20 bg-[#090b0f]/80"
-              }`}
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span
-                    className={`text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded ${
+        <div className="services-grid grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8 items-start">
+          {services.map((service) => {
+            const isExpanded = !!expandedServices[service.id];
+
+            return (
+              <div
+                key={service.id}
+                className={`service-card glass-panel rounded-xl p-7 flex flex-col justify-between relative transition-all duration-300 ${
+                  service.popular
+                    ? "border-[#3b82f6]/40 bg-[#0c0e18]/90 shadow-xl shadow-[#191970]/30 ring-1 ring-[#3b82f6]/30"
+                    : "border-white/10 hover:border-white/20 bg-[#090b0f]/80"
+                }`}
+              >
+                <div>
+                  {/* Badge */}
+                  <div className="flex items-center justify-between mb-4">
+                    <span
+                      className={`text-[11px] font-mono uppercase tracking-wider px-2.5 py-1 rounded ${
+                        service.popular
+                          ? "bg-[#191970]/50 text-blue-300 border border-[#3b82f6]/40"
+                          : "bg-white/5 text-zinc-400 border border-white/10"
+                      }`}
+                    >
+                      {service.badge}
+                    </span>
+                  </div>
+
+                  {/* Title & Subtitle (Always Visible) */}
+                  <h3 className="text-2xl font-bold text-white mb-2 tracking-tight">
+                    {service.title}
+                  </h3>
+                  <p className="text-xs font-mono text-zinc-400 leading-relaxed mb-5">
+                    {service.subtitle}
+                  </p>
+
+                  {/* Toggle "En savoir plus" Button */}
+                  <button
+                    type="button"
+                    onClick={() => toggleService(service.id)}
+                    className="inline-flex items-center gap-2 text-xs font-mono font-medium text-[#3b82f6] hover:text-blue-300 transition-colors py-1.5 px-3 rounded-lg bg-blue-500/10 hover:bg-blue-500/20 border border-blue-500/20 mb-2 cursor-pointer"
+                  >
+                    <span>{isExpanded ? "Moins de détails" : "En savoir plus"}</span>
+                    <span className="text-sm transition-transform duration-200">
+                      {isExpanded ? "↑" : "↓"}
+                    </span>
+                  </button>
+
+                  {/* Detailed Content (Hidden by default, shown on click) */}
+                  {isExpanded && (
+                    <div className="mt-4 pt-4 border-t border-white/10 space-y-4 animate-in fade-in duration-300">
+                      <p className="text-zinc-300 text-sm leading-relaxed">
+                        {service.description}
+                      </p>
+
+                      {/* Features List */}
+                      <div className="space-y-2.5 pt-3 border-t border-white/5">
+                        <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block mb-2">
+                          Points clés de la prestation :
+                        </span>
+                        {service.features.map((feat, idx) => (
+                          <div key={idx} className="flex items-start gap-2 text-xs text-zinc-300">
+                            <svg
+                              className="w-4 h-4 text-[#3b82f6] flex-shrink-0 mt-0.5"
+                              fill="none"
+                              stroke="currentColor"
+                              viewBox="0 0 24 24"
+                            >
+                              <path
+                                strokeLinecap="round"
+                                strokeLinejoin="round"
+                                strokeWidth={2}
+                                d="M5 13l4 4L19 7"
+                              />
+                            </svg>
+                            <span>{feat}</span>
+                          </div>
+                        ))}
+                      </div>
+                    </div>
+                  )}
+                </div>
+
+                {/* Card Footer CTA */}
+                <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-end">
+                  <Link
+                    href="#contact"
+                    className={`w-full text-center py-2.5 px-4 text-xs font-mono font-semibold tracking-wider uppercase rounded-lg transition-all ${
                       service.popular
-                        ? "bg-[#191970]/50 text-blue-300 border border-[#3b82f6]/40"
-                        : "bg-white/5 text-zinc-400 border border-white/10"
+                        ? "bg-[#191970] text-white hover:bg-[#25258e] border border-[#3b82f6]/40 shadow-md shadow-[#191970]/50"
+                        : "bg-white/10 text-white hover:bg-white/20 border border-white/10"
                     }`}
                   >
-                    {service.badge}
-                  </span>
-                </div>
-
-                <h3 className="text-2xl font-bold text-white mb-2 tracking-tight">
-                  {service.title}
-                </h3>
-                <p className="text-xs font-mono text-zinc-400 mb-4">
-                  {service.subtitle}
-                </p>
-                <p className="text-zinc-300 text-sm leading-relaxed mb-6">
-                  {service.description}
-                </p>
-
-                {/* Features List */}
-                <div className="space-y-2.5 pt-4 border-t border-white/5">
-                  <span className="text-[11px] font-mono text-zinc-400 uppercase tracking-wider block mb-2">
-                    Points clés de la prestation :
-                  </span>
-                  {service.features.map((feat, idx) => (
-                    <div key={idx} className="flex items-start gap-2 text-xs text-zinc-300">
-                      <svg
-                        className="w-4 h-4 text-[#3b82f6] flex-shrink-0 mt-0.5"
-                        fill="none"
-                        stroke="currentColor"
-                        viewBox="0 0 24 24"
-                      >
-                        <path
-                          strokeLinecap="round"
-                          strokeLinejoin="round"
-                          strokeWidth={2}
-                          d="M5 13l4 4L19 7"
-                        />
-                      </svg>
-                      <span>{feat}</span>
-                    </div>
-                  ))}
+                    Nous Contacter →
+                  </Link>
                 </div>
               </div>
-
-              {/* Card Footer CTA */}
-              <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-end">
-                <Link
-                  href="#contact"
-                  className={`w-full text-center py-2.5 px-4 text-xs font-mono font-semibold tracking-wider uppercase rounded-lg transition-all ${
-                    service.popular
-                      ? "bg-[#191970] text-white hover:bg-[#25258e] border border-[#3b82f6]/40 shadow-md shadow-[#191970]/50"
-                      : "bg-white/10 text-white hover:bg-white/20 border border-white/10"
-                  }`}
-                >
-                  Nous Contacter →
-                </Link>
-              </div>
-            </div>
-          ))}
+            );
+          })}
         </div>
       </div>
     </section>

@@ -129,9 +129,6 @@ export default function About() {
 
               <div className="mt-8 pt-4 border-t border-white/5 flex items-center justify-between text-xs font-mono text-zinc-400">
                 <span>MIDNIGHT TUNE MOD • 95</span>
-                <span className="text-[#3b82f6] group-hover:translate-x-1 transition-transform">
-                  →
-                </span>
               </div>
             </div>
           ))}
