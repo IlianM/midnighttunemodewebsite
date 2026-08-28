@@ -555,6 +555,9 @@ export default function ProjectsReviews() {
           <div
             ref={scrollContainerRef}
             onScroll={handleMobileScroll}
+            onTouchStart={stopAutoPlay}
+            onTouchMove={stopAutoPlay}
+            onMouseDown={stopAutoPlay}
             className="overflow-x-auto md:overflow-hidden snap-x snap-mandatory md:snap-none pb-4 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden touch-pan-x"
           >
             <div
