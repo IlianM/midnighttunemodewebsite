@@ -523,7 +523,7 @@ export default function ProjectsReviews() {
             <span className="text-gradient-blue">Gains Constatés</span>
           </h2>
 
-          <p className="text-zinc-400 text-base sm:text-lg leading-relaxed">
+          <p className="sr-only">
             Consultez nos cartographies sur-mesure développées à <strong>Herblay (95)</strong> sur les générations <strong>BMW E et F</strong> (Série 1, Série 3, Série 5), <strong>Seat</strong> (Leon, Ibiza) et <strong>Volkswagen Golf</strong> (5, 6, 7).
           </p>
         </div>

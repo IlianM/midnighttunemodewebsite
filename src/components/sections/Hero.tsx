@@ -53,13 +53,13 @@ export default function Hero() {
           <div className="hero-fade-elem flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-4">
             <Link
               href="#contact"
-              className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-mono font-bold tracking-wider text-white uppercase bg-[#191970] hover:bg-[#25258e] rounded border border-[#3b82f6]/40 shadow-xl shadow-[#191970]/40 transition-all hover:scale-[1.02] active:scale-[0.98]"
+              className="inline-flex items-center justify-center px-10 py-5 text-base font-mono font-bold tracking-wider text-white uppercase bg-[#191970] hover:bg-[#25258e] rounded border border-[#3b82f6]/40 shadow-xl shadow-[#191970]/40 transition-all hover:scale-[1.02] active:scale-[0.98]"
             >
               Nous contacter →
             </Link>
             <Link
               href="#projects-reviews"
-              className="inline-flex items-center justify-center px-6 py-3.5 text-sm font-mono font-medium tracking-wider text-zinc-200 hover:text-white uppercase bg-white/5 hover:bg-white/10 rounded border border-white/10 backdrop-blur-md transition-all hover:border-white/20"
+              className="inline-flex items-center justify-center px-10 py-5 text-base font-mono font-medium tracking-wider text-zinc-200 hover:text-white uppercase bg-white/5 hover:bg-white/10 rounded border border-white/10 backdrop-blur-md transition-all hover:border-white/20"
             >
               Voir les réalisations & gains
             </Link>

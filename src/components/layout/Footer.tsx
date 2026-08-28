@@ -20,12 +20,11 @@ export default function Footer() {
               </span>
             </div>
             <p className="text-xs text-zinc-400 leading-relaxed">
+              Atelier d&apos;ingénierie & reprogrammation sur-mesure à Herblay (95).
+            </p>
+            <p className="sr-only">
               Atelier d&apos;ingénierie mécanique et de reprogrammation moteur sur-mesure à Herblay (95). Développement méticuleux et datalogging haute précision pour des performances fiables et durables.
             </p>
-            <div className="pt-2 flex items-center gap-2 text-xs font-mono text-zinc-300">
-              <span className="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-              Atelier ouvert sur rendez-vous
-            </div>
           </div>
 
           {/* Column 2: Prestations */}
@@ -79,8 +78,7 @@ export default function Footer() {
                 Proche Cergy-Pontoise, Argenteuil, Conflans.
               </p>
               <div className="pt-2 border-t border-white/5 font-mono text-[11px] text-zinc-400">
-                <p>Lun - Ven : 09h00 - 19h00</p>
-                <p>Samedi : 09h00 - 18h00</p>
+                <p>7J/7 9h00 - 22h00</p>
               </div>
             </div>
           </div>
@@ -131,7 +129,7 @@ export default function Footer() {
             <div className="pt-2">
               <Link
                 href="#contact"
-                className="inline-block w-full text-center py-2 px-3 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded text-xs font-mono transition-colors"
+                className="inline-block w-full text-center py-3.5 px-4 bg-white/5 hover:bg-white/10 border border-white/10 text-white rounded text-sm font-mono transition-colors"
               >
                 Nous Contacter →
               </Link>

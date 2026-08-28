@@ -284,7 +284,7 @@ export default function BackgroundCanvas() {
             {BRAND_STARS.map((brand, idx) => (
               <div
                 key={idx}
-                className="brand-star absolute flex items-center gap-1.5 font-mono uppercase tracking-[0.25em] text-blue-200/70 md:text-blue-200/40"
+                className="brand-star absolute flex items-center gap-1.5 font-mono uppercase tracking-[0.25em] text-blue-100/90 md:text-blue-200/75"
                 style={{
                   top: `${brand.y}%`,
                   left: `${brand.x}%`,
@@ -294,18 +294,18 @@ export default function BackgroundCanvas() {
                   "--delay": `${brand.delay}s`,
                 }}
               >
-                <span className="w-1.5 h-1.5 md:w-1 md:h-1 rounded-full bg-blue-400/90 md:bg-blue-400/70 shadow-[0_0_6px_#60a5fa] animate-pulse" />
-                <span className="font-semibold drop-shadow-[0_0_8px_rgba(59,130,246,0.4)] md:drop-shadow-[0_0_6px_rgba(59,130,246,0.25)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-blue-300 shadow-[0_0_8px_#3b82f6,0_0_16px_#3b82f6] animate-pulse" />
+                <span className="font-semibold drop-shadow-[0_0_8px_rgba(59,130,246,0.65)] md:drop-shadow-[0_0_6px_rgba(59,130,246,0.45)]">
                   {brand.name}
                 </span>
               </div>
             ))}
 
-            {/* Small scattered cosmic dust points (boosted on mobile) */}
+            {/* Small scattered cosmic dust points (boosted on PC and mobile) */}
             {AMBIENT_STAR_POINTS.map((star, idx) => (
               <div
                 key={`star-${idx}`}
-                className="absolute rounded-full bg-white/60 md:bg-white/30 animate-pulse"
+                className="absolute rounded-full bg-white/85 md:bg-white/60 animate-pulse"
                 style={{
                   top: `${star.y}%`,
                   left: `${star.x}%`,

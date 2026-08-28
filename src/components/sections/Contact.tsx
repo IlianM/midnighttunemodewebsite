@@ -62,7 +62,7 @@ export default function Contact() {
             Contactez-nous <span className="text-gradient-blue">dès maintenant !</span>
           </h2>
 
-          <p className="text-zinc-400 text-base sm:text-lg leading-relaxed">
+          <p className="sr-only">
             Pour toute demande d&apos;information, de faisabilité ou de reprogrammation moteur sur-mesure à <strong>Herblay (95)</strong>, contactez-nous directement via nos canaux officiels :
           </p>
         </div>

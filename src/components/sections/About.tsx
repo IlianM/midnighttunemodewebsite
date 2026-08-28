@@ -54,8 +54,8 @@ export default function About() {
     },
     {
       step: "02",
-      title: "Des centaines de clients satisfaits",
-      desc: "Des centaines de véhicules optimisés avec succès à Herblay et en Île-de-France. Une solide réputation bâtie sur la passion et la qualité de nos réglages.",
+      title: "Des dizaines de clients satisfaits",
+      desc: "Des dizaines de véhicules optimisés avec succès à Herblay et en Île-de-France. Une solide réputation bâtie sur la passion et la qualité de nos réglages.",
       tag: "Confiance & Rigueur",
     },
     {
@@ -98,7 +98,7 @@ export default function About() {
             <span className="text-gradient-blue">Fiabilité & Performance</span>
           </h2>
 
-          <p className="text-zinc-400 text-base sm:text-lg leading-relaxed">
+          <p className="sr-only">
             Fondé par des passionnés d&apos;ingénierie et d&apos;optimisation automobile à <strong>Herblay-sur-Seine (95)</strong>,{" "}
             <strong>MidnightTuneMod</strong> conçoit des solutions de reprogrammation sur-mesure pour véhicules essence, diesel et hybrides. Notre engagement : libérer les performances tout en préservant la longévité mécanique.
           </p>

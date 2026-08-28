@@ -157,7 +157,7 @@ export default function Services() {
             <span className="text-gradient-blue">& Mécanique Sur-Mesure</span>
           </h2>
 
-          <p className="text-zinc-400 text-base sm:text-lg leading-relaxed">
+          <p className="sr-only">
             De la reprogrammation logicielle au montage de pièces de préparation et d&apos;entretien mécanique, <strong>MidnightTuneMod</strong> vous accompagne à Herblay (95) avec passion et rigueur.
           </p>
         </div>
@@ -249,7 +249,7 @@ export default function Services() {
                 <div className="mt-6 pt-5 border-t border-white/10 flex items-center justify-end">
                   <Link
                     href="#contact"
-                    className={`w-full text-center py-2.5 px-4 text-xs font-mono font-semibold tracking-wider uppercase rounded-lg transition-all ${
+                    className={`w-full text-center py-3.5 px-5 text-sm font-mono font-semibold tracking-wider uppercase rounded-lg transition-all ${
                       service.popular
                         ? "bg-[#191970] text-white hover:bg-[#25258e] border border-[#3b82f6]/40 shadow-md shadow-[#191970]/50"
                         : "bg-white/10 text-white hover:bg-white/20 border border-white/10"

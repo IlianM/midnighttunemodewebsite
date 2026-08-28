@@ -77,7 +77,7 @@ export default function Header() {
           </a>
           <Link
             href="#contact"
-            className="inline-flex items-center justify-center px-4 py-2 text-xs font-mono font-semibold tracking-wider text-white uppercase bg-[#191970] hover:bg-[#25258e] rounded border border-[#3b82f6]/40 shadow-lg shadow-[#191970]/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
+            className="inline-flex items-center justify-center px-5 py-2.5 text-sm font-mono font-semibold tracking-wider text-white uppercase bg-[#191970] hover:bg-[#25258e] rounded border border-[#3b82f6]/40 shadow-lg shadow-[#191970]/30 transition-all hover:scale-[1.02] active:scale-[0.98]"
           >
             Nous Contacter
           </Link>
@@ -143,7 +143,7 @@ export default function Header() {
             <Link
               href="#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="w-full text-center py-2.5 text-xs font-mono font-semibold tracking-wider text-white uppercase bg-[#191970] rounded border border-[#3b82f6]/40"
+              className="w-full text-center py-3.5 text-sm font-mono font-semibold tracking-wider text-white uppercase bg-[#191970] rounded border border-[#3b82f6]/40"
             >
               Nous Contacter
             </Link>
