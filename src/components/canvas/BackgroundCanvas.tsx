@@ -187,7 +187,8 @@ export default function BackgroundCanvas() {
       camera.aspect = width / height;
 
       if (width < 768) {
-        camera.position.set(0, 0.95, 6.7);
+        // Dezoom 3D model on mobile (camera pulled back to z=8.4)
+        camera.position.set(0, 0.85, 8.4);
         camera.fov = 48;
         modelPivot.position.y = 0.35;
       } else {
@@ -272,7 +273,7 @@ export default function BackgroundCanvas() {
 
   return (
     <div className="fixed inset-0 z-0 pointer-events-none overflow-hidden bg-[#060709]">
-      {/* 1. Subtle Twinkling Starfield of Car Brands (Behind the 3D model) */}
+      {/* 1. Subtle Twinkling Starfield of Car Brands (Higher opacity on mobile) */}
       <div
         className={`absolute inset-0 pointer-events-none overflow-hidden select-none transition-opacity duration-1000 ease-out ${
           isMounted ? "opacity-100" : "opacity-0"
@@ -283,7 +284,7 @@ export default function BackgroundCanvas() {
             {BRAND_STARS.map((brand, idx) => (
               <div
                 key={idx}
-                className="brand-star absolute flex items-center gap-1.5 font-mono uppercase tracking-[0.25em] text-blue-200/40"
+                className="brand-star absolute flex items-center gap-1.5 font-mono uppercase tracking-[0.25em] text-blue-200/70 md:text-blue-200/40"
                 style={{
                   top: `${brand.y}%`,
                   left: `${brand.x}%`,
@@ -293,18 +294,18 @@ export default function BackgroundCanvas() {
                   "--delay": `${brand.delay}s`,
                 }}
               >
-                <span className="w-1 h-1 rounded-full bg-blue-400/70 shadow-[0_0_5px_#60a5fa] animate-pulse" />
-                <span className="font-semibold drop-shadow-[0_0_6px_rgba(59,130,246,0.25)]">
+                <span className="w-1.5 h-1.5 md:w-1 md:h-1 rounded-full bg-blue-400/90 md:bg-blue-400/70 shadow-[0_0_6px_#60a5fa] animate-pulse" />
+                <span className="font-semibold drop-shadow-[0_0_8px_rgba(59,130,246,0.4)] md:drop-shadow-[0_0_6px_rgba(59,130,246,0.25)]">
                   {brand.name}
                 </span>
               </div>
             ))}
 
-            {/* Small scattered cosmic dust points */}
+            {/* Small scattered cosmic dust points (boosted on mobile) */}
             {AMBIENT_STAR_POINTS.map((star, idx) => (
               <div
                 key={`star-${idx}`}
-                className="absolute rounded-full bg-white/30 animate-pulse"
+                className="absolute rounded-full bg-white/60 md:bg-white/30 animate-pulse"
                 style={{
                   top: `${star.y}%`,
                   left: `${star.x}%`,
