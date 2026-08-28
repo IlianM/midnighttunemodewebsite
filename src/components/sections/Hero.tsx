@@ -29,6 +29,10 @@ export default function Hero() {
       ref={containerRef}
       className="relative min-h-screen w-full flex flex-col justify-center overflow-hidden bg-transparent"
     >
+      {/* Background ambient lighting halos */}
+      <div className="animate-halo-1 absolute top-1/4 -right-40 w-[32rem] h-[32rem] bg-[#191970]/30 rounded-full blur-[110px] pointer-events-none" />
+      <div className="animate-halo-2 absolute bottom-12 -left-40 w-[28rem] h-[28rem] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
+
       {/* Main Hero Content (SSR Accessible for SEO) */}
       <div className="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-32 flex-1 flex flex-col justify-center">
         <div className="max-w-3xl space-y-6">

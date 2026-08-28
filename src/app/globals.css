@@ -94,21 +94,72 @@ body {
   background-size: 32px 32px;
 }
 
-/* Starfield brands subtle twinkling animation */
+/* Starfield brands subtle twinkling animation (starts strictly at opacity 0, begins after 10s delay) */
 @keyframes brandTwinkle {
   0%, 100% {
-    opacity: 0.03;
-    transform: scale(0.95);
-    filter: blur(0.6px);
+    opacity: 0;
+    transform: scale(0.96);
   }
   50% {
-    opacity: 0.38;
-    transform: scale(1.05);
-    filter: blur(0px) drop-shadow(0 0 8px rgba(59, 130, 246, 0.45));
+    opacity: 0.35;
+    transform: scale(1.04);
   }
 }
 
 .brand-star {
-  animation: brandTwinkle var(--duration, 4s) ease-in-out infinite var(--delay, 0s);
+  opacity: 0;
+  animation: brandTwinkle var(--duration, 9s) ease-in-out infinite var(--delay, 10s);
+  animation-fill-mode: backwards;
+  will-change: opacity, transform;
 }
+
+/* Ambient Lighting Halos Animations */
+@keyframes haloFloat1 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.7;
+  }
+  50% {
+    transform: translate(45px, -35px) scale(1.2);
+    opacity: 1;
+  }
+}
+
+@keyframes haloFloat2 {
+  0%, 100% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.6;
+  }
+  50% {
+    transform: translate(-40px, 30px) scale(1.25);
+    opacity: 0.95;
+  }
+}
+
+@keyframes haloPulse {
+  0%, 100% {
+    transform: scale(0.95);
+    opacity: 0.5;
+  }
+  50% {
+    transform: scale(1.15);
+    opacity: 0.85;
+  }
+}
+
+.animate-halo-1 {
+  animation: haloFloat1 12s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-halo-2 {
+  animation: haloFloat2 16s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+.animate-halo-pulse {
+  animation: haloPulse 10s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
 

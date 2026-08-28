@@ -78,9 +78,10 @@ export default function About() {
       ref={sectionRef}
       className="py-28 bg-transparent relative overflow-hidden border-t border-white/10"
     >
-      {/* Background ambient lighting */}
-      <div className="absolute top-1/3 -left-48 w-96 h-96 bg-[#191970]/30 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-10 -right-48 w-96 h-96 bg-cyan-500/5 rounded-full blur-3xl pointer-events-none" />
+      {/* Background ambient lighting halos (animated blue & cyan/white) */}
+      <div className="animate-halo-1 absolute top-1/4 -left-48 w-[28rem] h-[28rem] bg-[#191970]/40 rounded-full blur-[100px] pointer-events-none" />
+      <div className="animate-halo-2 absolute bottom-10 -right-48 w-[28rem] h-[28rem] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
+      <div className="animate-halo-pulse absolute top-2/3 left-1/3 w-72 h-72 bg-blue-500/10 rounded-full blur-[90px] pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}

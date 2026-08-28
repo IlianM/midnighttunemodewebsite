@@ -138,6 +138,10 @@ export default function Services() {
       ref={sectionRef}
       className="py-28 bg-transparent relative overflow-hidden border-t border-white/10"
     >
+      {/* Background ambient lighting halos */}
+      <div className="animate-halo-2 absolute top-1/4 -right-48 w-[32rem] h-[32rem] bg-[#191970]/35 rounded-full blur-[110px] pointer-events-none" />
+      <div className="animate-halo-1 absolute bottom-20 -left-48 w-[28rem] h-[28rem] bg-cyan-500/10 rounded-full blur-[100px] pointer-events-none" />
+
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Section Header */}
         <div className="services-header max-w-3xl mb-16 space-y-4">
